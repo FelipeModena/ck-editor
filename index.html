@@ -1,0 +1,57 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- <iframe src="http://localhost:64675/Juridico/wfCadastroAudespFaseV.aspx" frameborder="0" width="100%" height="1000px" style="margin: 10px 0; border: 5px solid black;"></iframe> -->
+
+    <div id="editor"></div>
+
+    <div style="display: flex; justify-content: center;">
+        <button onclick="copiaDadosDoCkEditor()" style="margin-top: 50px; width: 100%; height: 200px; ">Copiar conteudo
+            no editor de texto</button>
+    </div>
+
+    <script type="text/javascript" src="ck/ckeditor/ckeditor.js"></script>
+
+    <script type="text/javascript" src="ck/ckeditor/config.js"></script>
+
+    <script>
+        const editor = CKEDITOR.replace("editor");
+
+        function copiaDadosDoCkEditor() {
+            const data = editor.getData();
+
+            try {
+                if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                    navigator.clipboard.writeText(data).catch(() => fallbackCopy(data));
+                    alert("Copiado com sucesso")
+                    return;
+                }
+
+                fallbackCopy(data);
+
+            } catch (error) {
+                alert(`Erro: ${error}`)
+            }
+        }
+
+        function fallbackCopy(text) {
+            const helper = document.createElement('textarea');
+            helper.value = text;
+            helper.setAttribute('readonly', '');
+            helper.style.position = 'absolute';
+            helper.style.left = '-9999px';
+            document.body.appendChild(helper);
+            helper.select();
+            document.execCommand('copy');
+            document.body.removeChild(helper);
+        }
+    </script>
+</body>
+
+</html>
